@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YumWich — New Usmanpura, Aurangabad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== ROOT VARS ===== */
+:root {
+  --ink: #1a1209;
+  --cream: #f5efe3;
+  --tan: #d4b896;
+  --brown: #7c4f2a;
+  --espresso: #3b2010;
+  --gold: #c8963e;
+  --light: #fdf8f0;
+  --muted: #9a8472;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--light); color: var(--ink); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+/* ===== PAGES ===== */
+.page { display: none; animation: fadeIn 0.4s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  padding: 0 5vw; display: flex; align-items: center; justify-content: space-between;
+  height: 70px; background: rgba(26,18,9,0.96); backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(200,150,62,0.08);
+}
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 600; color: var(--tan); letter-spacing: 0.04em; text-decoration: none; cursor: pointer; }
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links li a {
+  color: rgba(245,239,227,0.65); text-decoration: none; font-size: 0.78rem;
+  letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+  padding: 0.5rem 1rem; transition: color 0.2s; cursor: pointer; display: block;
+}
+.nav-links li a:hover, .nav-links li a.active { color: var(--gold); }
+.nav-cta {
+  background: var(--gold); color: var(--espresso); padding: 0.48rem 1.2rem;
+  border-radius: 2px; font-size: 0.74rem; letter-spacing: 0.1em;
+  text-transform: uppercase; font-weight: 600; cursor: pointer; border: none;
+  font-family: 'DM Sans', sans-serif; transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--tan); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+.hamburger span { width: 22px; height: 2px; background: var(--tan); display: block; }
+.mobile-menu {
+  display: none; position: fixed; top: 70px; left: 0; right: 0; z-index: 199;
+  background: rgba(26,18,9,0.98); padding: 1.5rem 5vw; flex-direction: column; gap: 0.2rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { color: rgba(245,239,227,0.7); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.7rem 0; border-bottom: 1px solid rgba(245,239,227,0.06); cursor: pointer; }
+.mobile-menu a:hover { color: var(--gold); }
+
+/* ===== SHARED ===== */
+.section-label { font-size: 0.67rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.7rem; font-weight: 500; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.1; color: var(--espresso); }
+.section-title em { font-style: italic; color: var(--brown); }
+.btn-gold { background: var(--gold); color: var(--espresso); padding: 0.85rem 2rem; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; border: none; border-radius: 2px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; text-decoration: none; display: inline-block; }
+.btn-gold:hover { background: var(--tan); transform: translateY(-2px); }
+.btn-dark { border: 1px solid rgba(245,239,227,0.25); color: var(--cream); padding: 0.85rem 2rem; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; border-radius: 2px; cursor: pointer; background: transparent; font-family: 'DM Sans', sans-serif; transition: all 0.2s; text-decoration: none; display: inline-block; }
+.btn-dark:hover { border-color: var(--gold); color: var(--gold); }
+.btn-outline { border: 1px solid rgba(124,79,42,0.35); color: var(--brown); padding: 0.85rem 2rem; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; border-radius: 2px; cursor: pointer; background: transparent; font-family: 'DM Sans', sans-serif; transition: all 0.2s; text-decoration: none; display: inline-block; }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+footer { background: var(--ink); padding: 3.5rem 5vw 1.8rem; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+.footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 600; color: var(--tan); margin-bottom: 0.8rem; cursor: pointer; display: inline-block; }
+.footer-brand span { color: var(--gold); }
+.footer-tagline { font-size: 0.83rem; line-height: 1.75; color: rgba(245,239,227,0.38); max-width: 240px; }
+.footer-col h4 { font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.1rem; font-weight: 500; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.6rem; }
+.footer-col ul li a { color: rgba(245,239,227,0.42); text-decoration: none; font-size: 0.83rem; transition: color 0.2s; cursor: pointer; }
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-col p { font-size: 0.83rem; line-height: 1.8; color: rgba(245,239,227,0.42); }
+.footer-bottom { border-top: 1px solid rgba(245,239,227,0.07); padding-top: 1.4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; font-size: 0.72rem; color: rgba(245,239,227,0.22); }
+.footer-rating { color: var(--gold); font-size: 0.8rem; }
+
+/* ===================== PAGE: HOME ===================== */
+.hero { min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(124,79,42,0.32) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(59,32,16,0.55) 0%, transparent 50%), linear-gradient(160deg, #1a1209 0%, #2d190d 45%, #1a1209 100%); }
+.hero-texture { position: absolute; inset: 0; opacity: 0.06; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c8963e' fill-opacity='0.8'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E"); }
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 2rem; max-width: 820px; }
+.hero-eyebrow { display: inline-block; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; font-weight: 500; }
+.hero-eyebrow::before, .hero-eyebrow::after { content: '—'; margin: 0 0.6em; opacity: 0.5; }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 9vw, 7.5rem); font-weight: 300; line-height: 0.92; color: var(--cream); letter-spacing: -0.01em; margin-bottom: 1.6rem; }
+.hero-title em { font-style: italic; color: var(--gold); }
+.hero-sub { font-size: 0.98rem; color: rgba(245,239,227,0.55); font-weight: 300; line-height: 1.75; max-width: 400px; margin: 0 auto 2.5rem; }
+.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.hero-scroll { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: rgba(245,239,227,0.3); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.scroll-line { width: 1px; height: 44px; background: linear-gradient(to bottom, transparent, rgba(200,150,62,0.5)); animation: scrollPulse 2s ease-in-out infinite; }
+@keyframes scrollPulse { 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+
+.stats-strip { background: var(--espresso); padding: 4.5rem 5vw; display: flex; align-items: center; justify-content: center; gap: 5rem; flex-wrap: wrap; }
+.stat { text-align: center; }
+.stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 300; color: var(--gold); line-height: 1; }
+.stat-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,239,227,0.5); margin-top: 0.4rem; }
+.stat-div { width: 1px; height: 55px; background: rgba(200,150,62,0.18); }
+
+.about-split { padding: 7rem 5vw; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.about-img-wrap { aspect-ratio: 3/4; background: linear-gradient(145deg,#2e1a0e,#5a3520); border-radius:4px; overflow:hidden; position:relative; }
+.about-img-wrap img { width:100%; height:100%; object-fit:cover; }
+.about-badge { position:absolute; bottom:-1.5rem; right:-1.5rem; width:108px; height:108px; background:var(--gold); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.about-badge-num { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:600; color:var(--espresso); line-height:1; }
+.about-badge-text { font-size:0.58rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--espresso); font-weight:600; }
+.about-text { padding-left:0.5rem; }
+.about-text p { color:#5a4535; font-size:0.92rem; line-height:1.9; margin-bottom:1.1rem; font-weight:300; }
+.text-link { display:inline-flex; align-items:center; gap:0.4rem; color:var(--gold); font-size:0.76rem; letter-spacing:0.15em; text-transform:uppercase; font-weight:500; cursor:pointer; border:none; background:none; font-family:'DM Sans',sans-serif; padding:0; margin-top:0.4rem; }
+.text-link:hover { text-decoration:underline; }
+
+.menu-highlight { background: var(--cream); padding: 7rem 5vw; }
+.menu-highlight-inner { max-width: 1200px; margin: 0 auto; }
+.menu-row-head { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:3rem; flex-wrap:wrap; gap:1rem; }
+.menu-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 1.4rem; }
+.m-card { background:#fff; border-radius:4px; overflow:hidden; transition:transform 0.3s, box-shadow 0.3s; }
+.m-card:hover { transform:translateY(-5px); box-shadow:0 18px 40px rgba(59,32,16,0.1); }
+.m-card-img { height:170px; background:linear-gradient(145deg,var(--espresso),var(--brown)); position:relative; display:flex; align-items:center; justify-content:center; font-size:2.8rem; overflow:hidden; }
+.m-card-img img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+.m-card-badge { position:absolute; top:0.9rem; right:0.9rem; background:var(--gold); color:var(--espresso); font-size:0.58rem; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; padding:0.25rem 0.55rem; border-radius:2px; z-index:1; }
+.m-card-body { padding:1.3rem; }
+.m-card-cat { font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:0.35rem; font-weight:500; }
+.m-card-name { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:600; color:var(--espresso); margin-bottom:0.35rem; }
+.m-card-desc { font-size:0.79rem; color:var(--muted); line-height:1.55; margin-bottom:0.9rem; }
+.m-card-price { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600; color:var(--brown); }
+
+.cta-banner { background:linear-gradient(135deg,var(--espresso) 0%,#4a2810 50%,var(--espresso) 100%); padding:6rem 5vw; text-align:center; position:relative; overflow:hidden; }
+.cta-banner::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center,rgba(200,150,62,0.07) 0%,transparent 60%); }
+.cta-banner h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,4rem); font-weight:300; color:var(--cream); margin-bottom:0.8rem; position:relative; }
+.cta-banner h2 em { font-style:italic; color:var(--gold); }
+.cta-banner p { color:rgba(245,239,227,0.55); font-size:0.92rem; margin-bottom:2rem; position:relative; }
+.cta-row { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; position:relative; }
+
+.gallery-preview { padding:7rem 5vw; }
+.gallery-preview-inner { max-width:1200px; margin:0 auto; }
+.gal-row-head { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:2.5rem; flex-wrap:wrap; gap:1rem; }
+.gal-grid { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,210px); gap:0.9rem; }
+.gal-cell { border-radius:4px; overflow:hidden; }
+.gal-cell:first-child { grid-row:1/3; }
+.gal-inner { width:100%; height:100%; background:linear-gradient(145deg,var(--espresso),#5a3520); display:flex; align-items:center; justify-content:center; font-size:2.5rem; transition:transform 0.4s; }
+.gal-inner img { width:100%; height:100%; object-fit:cover; display:block; }
+.gal-cell:hover .gal-inner { transform:scale(1.04); }
+
+/* ===================== PAGE: MENU ===================== */
+.menu-page { padding-top: 70px; background: var(--light); }
+.menu-page-header { padding:5rem 5vw 3.5rem; background:linear-gradient(160deg,#1a1209,#2e1a0e 60%,#1a1209); text-align:center; position:relative; overflow:hidden; }
+.menu-page-header::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 100%,rgba(200,150,62,0.1) 0%,transparent 60%); pointer-events:none; }
+.menu-ph-eyebrow { font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:0.9rem; font-weight:500; position:relative; z-index:1; }
+.menu-ph-title { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,7vw,5rem); font-weight:300; color:var(--cream); position:relative; z-index:1; line-height:1; }
+.menu-ph-title em { font-style:italic; color:var(--gold); }
+.menu-ph-sub { color:rgba(245,239,227,0.45); font-size:0.88rem; margin-top:0.8rem; position:relative; z-index:1; }
+
+.filter-bar { background:var(--cream); border-bottom:1px solid rgba(124,79,42,0.15); position:sticky; top:70px; z-index:50; padding:0 5vw; }
+.filter-tabs { display:flex; gap:0; overflow-x:auto; scrollbar-width:none; }
+.filter-tabs::-webkit-scrollbar { display:none; }
+.filter-tab { padding:1rem 1.4rem; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; font-weight:500; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; background:none; border-top:none; border-left:none; border-right:none; transition:all 0.2s; font-family:'DM Sans',sans-serif; }
+.filter-tab.active, .filter-tab:hover { color:var(--gold); }
+.filter-tab.active { border-bottom-color:var(--gold); }
+
+.menu-body { max-width:1200px; margin:0 auto; padding:3.5rem 5vw 5rem; }
+.menu-note { background:var(--espresso); color:rgba(245,239,227,0.65); padding:1.2rem 1.6rem; border-radius:4px; font-size:0.8rem; line-height:1.7; margin-bottom:3rem; display:flex; gap:0.9rem; align-items:flex-start; }
+.menu-cat { margin-bottom:4rem; }
+.cat-head { display:flex; align-items:center; gap:1.4rem; margin-bottom:2.2rem; }
+.cat-icon { width:52px; height:52px; background:var(--espresso); border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0; }
+.cat-name { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:400; color:var(--espresso); }
+.cat-sub { font-size:0.63rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); font-weight:500; }
+.cat-line { flex:1; height:1px; background:linear-gradient(to right,rgba(124,79,42,0.2),transparent); }
+.items-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:1px; background:rgba(124,79,42,0.1); border-radius:5px; overflow:hidden; }
+.item { background:var(--light); padding:1.5rem; display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; transition:background 0.2s; }
+.item:hover { background:#fff; }
+.item-badges { display:flex; gap:0.35rem; flex-wrap:wrap; margin-bottom:0.45rem; }
+.badge { font-size:0.57rem; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; padding:0.22rem 0.48rem; border-radius:2px; }
+.b-best { background:rgba(200,150,62,0.14); color:var(--gold); }
+.b-veg { background:rgba(80,150,60,0.1); color:#3a8040; }
+.b-nonveg { background:rgba(180,50,40,0.1); color:#b03030; }
+.b-new { background:rgba(59,32,16,0.1); color:var(--brown); }
+.item-name { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; color:var(--espresso); margin-bottom:0.35rem; }
+.item-desc { font-size:0.78rem; color:var(--muted); line-height:1.58; }
+.item-price { font-family:'Cormorant Garamond',serif; font-size:1.22rem; font-weight:600; color:var(--brown); white-space:nowrap; flex-shrink:0; }
+
+/* ===================== PAGE: ABOUT ===================== */
+.about-page { padding-top: 70px; background: var(--light); }
+.about-ph { padding:5rem 5vw 4rem; background:linear-gradient(160deg,#1a1209,#2e1a0e 60%,#1a1209); position:relative; overflow:hidden; }
+.about-ph::before { content:''; position:absolute; right:-5%; top:50%; transform:translateY(-50%); width:420px; height:420px; background:radial-gradient(circle,rgba(200,150,62,0.07) 0%,transparent 70%); border-radius:50%; pointer-events:none; }
+.about-ph-inner { max-width:660px; position:relative; z-index:1; }
+.about-ph-eyebrow { font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:0.9rem; font-weight:500; }
+.about-ph-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2.8rem,6vw,5rem); font-weight:300; color:var(--cream); line-height:1.05; }
+.about-ph-title em { font-style:italic; color:var(--gold); }
+.about-ph-sub { color:rgba(245,239,227,0.5); font-size:0.95rem; margin-top:1.3rem; line-height:1.8; max-width:480px; font-weight:300; }
+
+.story-section { padding:6rem 5vw; max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5.5rem; align-items:center; }
+.story-img { aspect-ratio:4/5; background:linear-gradient(145deg,#2e1a0e,#5a3520); border-radius:4px; overflow:hidden; position:relative; }
+.story-img img { width:100%; height:100%; object-fit:cover; }
+.story-accent { position:absolute; bottom:-1.8rem; right:-1.8rem; width:52%; aspect-ratio:4/3; background:linear-gradient(145deg,var(--espresso),#7c4f2a); border-radius:4px; border:4px solid var(--light); overflow:hidden; }
+.story-accent img { width:100%; height:100%; object-fit:cover; }
+.story-badge { position:absolute; top:1.3rem; left:-1.8rem; background:var(--gold); color:var(--espresso); padding:0.7rem 1.1rem; border-radius:4px; text-align:center; }
+.story-badge-num { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:600; line-height:1; }
+.story-badge-txt { font-size:0.58rem; letter-spacing:0.1em; text-transform:uppercase; font-weight:600; }
+.story-text p { font-size:0.91rem; line-height:1.92; color:#5a4535; margin-bottom:1.1rem; font-weight:300; }
+.story-quote { border-left:3px solid var(--gold); padding-left:1.4rem; margin:1.8rem 0; font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-style:italic; color:var(--brown); line-height:1.55; }
+
+.values-section { background:var(--cream); padding:6rem 5vw; }
+.values-inner { max-width:1200px; margin:0 auto; }
+.values-hd { text-align:center; margin-bottom:3.5rem; }
+.values-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.8rem; }
+.val-card { background:#fff; padding:2.2rem; border-radius:4px; border-top:3px solid transparent; transition:border-color 0.3s,transform 0.3s; }
+.val-card:hover { border-top-color:var(--gold); transform:translateY(-4px); }
+.val-icon { font-size:2rem; margin-bottom:1rem; }
+.val-title { font-family:'Cormorant Garamond',serif; font-size:1.42rem; font-weight:600; color:var(--espresso); margin-bottom:0.7rem; }
+.val-desc { font-size:0.82rem; line-height:1.8; color:var(--muted); }
+
+.why-section { padding:6rem 5vw; max-width:1200px; margin:0 auto; }
+.why-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; margin-top:2.5rem; }
+.why-list { list-style:none; }
+.why-item { display:flex; gap:1.1rem; align-items:flex-start; padding:1.3rem 0; border-bottom:1px solid rgba(124,79,42,0.1); }
+.why-item:last-child { border-bottom:none; }
+.why-num { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:300; color:rgba(200,150,62,0.28); line-height:1; flex-shrink:0; width:2.5rem; }
+.why-t { font-family:'Cormorant Garamond',serif; font-size:1.18rem; font-weight:600; color:var(--espresso); margin-bottom:0.25rem; }
+.why-d { font-size:0.8rem; color:var(--muted); line-height:1.6; }
+.why-visual { aspect-ratio:1; border-radius:4px; overflow:hidden; }
+.why-visual img { width:100%; height:100%; object-fit:cover; }
+.why-visual-fb { width:100%; height:100%; background:linear-gradient(145deg,var(--espresso),#5a3520); display:flex; align-items:center; justify-content:center; font-size:5rem; }
+
+.reviews-section { background:var(--espresso); padding:6rem 5vw; }
+.reviews-inner { max-width:1200px; margin:0 auto; }
+.reviews-hd { text-align:center; margin-bottom:3rem; }
+.reviews-hd .section-title { color:var(--cream); }
+.reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; }
+.rev-card { background:rgba(255,255,255,0.05); border-radius:4px; padding:1.7rem; border:1px solid rgba(200,150,62,0.14); }
+.rev-stars { color:var(--gold); font-size:0.88rem; margin-bottom:0.9rem; }
+.rev-text { font-family:'Cormorant Garamond',serif; font-size:1.02rem; font-style:italic; color:rgba(245,239,227,0.78); line-height:1.7; margin-bottom:1.1rem; }
+.rev-author { font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(245,239,227,0.38); font-weight:500; }
+
+/* ===================== PAGE: GALLERY ===================== */
+.gallery-page { padding-top: 70px; background: var(--ink); }
+.gallery-ph { padding:5rem 5vw 3.5rem; text-align:center; position:relative; }
+.gallery-ph::before { content:''; position:absolute; top:0; left:0; right:0; height:250px; background:radial-gradient(ellipse at 50% 0%,rgba(200,150,62,0.09) 0%,transparent 70%); }
+.gallery-ph-eyebrow { font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:0.9rem; font-weight:500; position:relative; }
+.gallery-ph-title { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,7vw,5.5rem); font-weight:300; color:var(--cream); position:relative; line-height:1; }
+.gallery-ph-title em { font-style:italic; color:var(--gold); }
+.gallery-ph-sub { color:rgba(245,239,227,0.4); font-size:0.88rem; margin-top:0.9rem; position:relative; }
+
+.gfilt-bar { display:flex; gap:0.7rem; justify-content:center; padding:1.5rem 5vw 2rem; flex-wrap:wrap; }
+.gfilt-btn { padding:0.55rem 1.3rem; border:1px solid rgba(245,239,227,0.14); background:transparent; color:rgba(245,239,227,0.5); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:500; cursor:pointer; border-radius:2px; transition:all 0.2s; font-family:'DM Sans',sans-serif; }
+.gfilt-btn:hover, .gfilt-btn.active { background:var(--gold); border-color:var(--gold); color:var(--espresso); }
+
+.gallery-wrap { padding:0 4vw 5rem; max-width:1400px; margin:0 auto; }
+.gallery-feat { display:grid; grid-template-columns:2fr 1fr 1fr; grid-template-rows:repeat(2,200px); gap:0.9rem; margin-bottom:0.9rem; }
+.gf-cell { border-radius:4px; overflow:hidden; cursor:pointer; }
+.gf-cell:first-child { grid-row:1/3; }
+.gf-inner { width:100%; height:100%; position:relative; overflow:hidden; }
+.gf-inner img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+.gf-cell:hover .gf-inner img { transform:scale(1.06); }
+.gf-fb { width:100%; height:100%; background:linear-gradient(145deg,var(--espresso),#7c4f2a); display:flex; align-items:center; justify-content:center; font-size:2.8rem; }
+.gf-inner::after { content:''; position:absolute; inset:0; background:linear-gradient(to top,rgba(26,18,9,0.45) 0%,transparent 55%); pointer-events:none; }
+
+.gallery-masonry { columns:3; column-gap:0.9rem; }
+.gm-item { break-inside:avoid; margin-bottom:0.9rem; cursor:pointer; position:relative; border-radius:4px; overflow:hidden; }
+.gm-inner { position:relative; overflow:hidden; border-radius:4px; }
+.gm-inner img { width:100%; display:block; transition:transform 0.5s; border-radius:4px; }
+.gm-item:hover .gm-inner img { transform:scale(1.05); }
+.gm-fb { display:flex; align-items:center; justify-content:center; font-size:2.5rem; border-radius:4px; background:linear-gradient(145deg,var(--espresso),#5a3520); }
+.gm-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(26,18,9,0.82) 0%,transparent 55%); opacity:0; transition:opacity 0.3s; border-radius:4px; display:flex; align-items:flex-end; padding:1.1rem; }
+.gm-item:hover .gm-overlay { opacity:1; }
+.gm-cap { color:var(--cream); font-size:0.78rem; font-weight:500; }
+.gm-cap span { display:block; font-size:0.65rem; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.2rem; }
+
+/* Lightbox */
+.lightbox { position:fixed; inset:0; z-index:999; background:rgba(26,18,9,0.97); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.3s; }
+.lightbox.open { opacity:1; pointer-events:all; }
+.lb-img { max-width:88vw; max-height:88vh; border-radius:4px; object-fit:contain; }
+.lb-close { position:absolute; top:1.8rem; right:2rem; font-size:1.4rem; color:rgba(245,239,227,0.6); cursor:pointer; background:none; border:none; transition:color 0.2s; }
+.lb-close:hover { color:var(--gold); }
+
+/* ===================== PAGE: CONTACT ===================== */
+.contact-page { padding-top: 70px; background: var(--light); }
+.contact-ph { padding:5rem 5vw 4rem; background:linear-gradient(160deg,#1a1209,#2e1a0e 60%,#1a1209); text-align:center; position:relative; overflow:hidden; }
+.contact-ph::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 100%,rgba(200,150,62,0.1) 0%,transparent 60%); pointer-events:none; }
+.contact-ph-eyebrow { font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:0.9rem; font-weight:500; position:relative; z-index:1; }
+.contact-ph-title { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,7vw,5rem); font-weight:300; color:var(--cream); position:relative; z-index:1; line-height:1; }
+.contact-ph-title em { font-style:italic; color:var(--gold); }
+.contact-ph-sub { color:rgba(245,239,227,0.5); font-size:0.88rem; margin-top:0.8rem; position:relative; z-index:1; }
+
+.contact-body { padding:5.5rem 5vw; max-width:1300px; margin:0 auto; display:grid; grid-template-columns:1fr 1.55fr; gap:4rem; align-items:start; }
+.info-card { background:#fff; border-radius:4px; padding:1.5rem; margin-bottom:0.9rem; display:flex; gap:1.1rem; align-items:flex-start; border-left:3px solid transparent; transition:border-color 0.2s; }
+.info-card:hover { border-left-color:var(--gold); }
+.info-icon { width:42px; height:42px; background:var(--espresso); border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+.info-lbl { font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:0.28rem; }
+.info-val { font-size:0.9rem; color:var(--ink); line-height:1.65; }
+.hours-card { background:var(--espresso); border-radius:4px; padding:1.7rem; margin-bottom:0.9rem; }
+.hours-lbl { font-size:0.63rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:1.1rem; }
+.h-row { display:flex; justify-content:space-between; align-items:center; padding:0.55rem 0; border-bottom:1px solid rgba(245,239,227,0.07); }
+.h-row:last-child { border-bottom:none; }
+.h-day { font-size:0.83rem; color:rgba(245,239,227,0.6); }
+.h-time { font-family:'Cormorant Garamond',serif; font-size:0.98rem; color:var(--cream); }
+.open-pill { display:inline-block; background:rgba(80,160,60,0.2); color:#6dd06d; font-size:0.58rem; letter-spacing:0.1em; text-transform:uppercase; padding:0.18rem 0.45rem; border-radius:2px; font-weight:700; }
+.btn-dir { display:flex; align-items:center; gap:0.7rem; background:var(--gold); color:var(--espresso); padding:0.95rem 1.7rem; border-radius:4px; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; text-decoration:none; width:100%; justify-content:center; transition:all 0.25s; margin-bottom:0.8rem; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; }
+.btn-dir:hover { background:var(--tan); transform:translateY(-2px); }
+.btn-sh { display:flex; align-items:center; gap:0.7rem; background:transparent; border:1px solid rgba(124,79,42,0.3); color:var(--brown); padding:0.95rem 1.7rem; border-radius:4px; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:500; text-decoration:none; width:100%; justify-content:center; transition:all 0.25s; cursor:pointer; font-family:'DM Sans',sans-serif; }
+.btn-sh:hover { border-color:var(--gold); color:var(--gold); }
+.map-wrap { border-radius:8px; overflow:hidden; box-shadow:0 18px 55px rgba(59,32,16,0.18); position:sticky; top:90px; }
+.map-wrap iframe { display:block; width:100%; height:500px; border:none; }
+.map-bar { background:var(--espresso); padding:1rem 1.3rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; }
+.map-addr { font-size:0.78rem; color:rgba(245,239,227,0.58); }
+.map-addr strong { color:var(--gold); }
+.map-lnk { color:var(--gold); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; font-weight:500; }
+.map-lnk:hover { color:var(--tan); }
+
+.landmarks { background:var(--cream); padding:4.5rem 5vw; }
+.landmarks-inner { max-width:960px; margin:0 auto; }
+.lm-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; margin-top:2.3rem; }
+.lm-card { background:#fff; padding:1.4rem; border-radius:4px; text-align:center; }
+.lm-icon { font-size:1.8rem; margin-bottom:0.7rem; }
+.lm-name { font-family:'Cormorant Garamond',serif; font-size:1.08rem; font-weight:600; color:var(--espresso); margin-bottom:0.25rem; }
+.lm-dist { font-size:0.76rem; color:var(--muted); }
+
+.contact-cta { background:var(--espresso); padding:5rem 5vw; text-align:center; }
+.contact-cta h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3.2rem); font-weight:300; color:var(--cream); margin-bottom:0.8rem; }
+.contact-cta h2 em { font-style:italic; color:var(--gold); }
+.contact-cta p { color:rgba(245,239,227,0.5); font-size:0.88rem; margin-bottom:1.8rem; }
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:1000px) {
+  .contact-body { grid-template-columns:1fr; }
+  .map-wrap { position:static; }
+}
+@media(max-width:900px) {
+  .about-split, .story-section, .why-grid { grid-template-columns:1fr; }
+  .about-split .about-img-wrap, .story-img { max-width:360px; }
+  .values-grid, .reviews-grid { grid-template-columns:1fr 1fr; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+  .footer-grid > :first-child { grid-column:1/3; }
+  .gal-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+  .gal-cell:first-child { grid-row:auto; }
+  .gallery-feat { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+  .gf-cell:first-child { grid-row:auto; grid-column:1/3; }
+  .gallery-masonry { columns:2; }
+}
+@media(max-width:600px) {
+  .nav-links, .nav-cta { display:none; }
+  .hamburger { display:flex; }
+  .stats-strip { gap:2rem; }
+  .stat-div { display:none; }
+  .values-grid, .reviews-grid { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr; }
+  .footer-grid > :first-child { grid-column:auto; }
+  .gal-grid { grid-template-columns:1fr; }
+  .gal-cell:first-child { grid-row:auto; }
+  .gallery-masonry { columns:1; }
+  .gallery-feat { grid-template-columns:1fr; grid-template-rows:auto; }
+  .gf-cell:first-child { grid-column:auto; }
+  .lm-grid { grid-template-columns:1fr 1fr; }
+  .story-accent { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ======= NAV ======= -->
+<nav>
+  <span class="nav-logo" onclick="showPage('home')">Yum<span>Wich</span></span>
+  <ul class="nav-links">
+    <li><a id="nav-home" class="active" onclick="showPage('home')">Home</a></li>
+    <li><a id="nav-menu" onclick="showPage('menu')">Menu</a></li>
+    <li><a id="nav-about" onclick="showPage('about')">About</a></li>
+    <li><a id="nav-gallery" onclick="showPage('gallery')">Gallery</a></li>
+    <li><a id="nav-contact" onclick="showPage('contact')">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('menu')">View Menu</button>
+  <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');closeMobile()">Home</a>
+  <a onclick="showPage('menu');closeMobile()">Menu</a>
+  <a onclick="showPage('about');closeMobile()">About</a>
+  <a onclick="showPage('gallery');closeMobile()">Gallery</a>
+  <a onclick="showPage('contact');closeMobile()">Contact</a>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: HOME -->
+<!-- ============================================================ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top:70px;">
+    <div class="hero-bg"></div>
+    <div class="hero-texture"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">New Usmanpura · Aurangabad</span>
+      <h1 class="hero-title">Where Every<br><em>Bite</em> Tells<br>a Story</h1>
+      <p class="hero-sub">Handcrafted sandwiches, specialty cold coffee, and bold flavours — made fresh, served with soul.</p>
+      <div class="hero-actions">
+        <button class="btn-gold" onclick="showPage('menu')">Explore Menu</button>
+        <button class="btn-dark" onclick="showPage('contact')">Find Us</button>
+      </div>
+    </div>
+    <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat"><div class="stat-num">4.3★</div><div class="stat-label">Google Rating</div></div>
+    <div class="stat-div"></div>
+    <div class="stat"><div class="stat-num">470+</div><div class="stat-label">Happy Reviews</div></div>
+    <div class="stat-div"></div>
+    <div class="stat"><div class="stat-num">₹250</div><div class="stat-label">For Two People</div></div>
+    <div class="stat-div"></div>
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Days Open</div></div>
+  </div>
+
+  <!-- ABOUT PREVIEW -->
+  <section style="background:var(--light);">
+    <div class="about-split">
+      <div style="position:relative;">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600&q=80" alt="YumWich Cafe" onerror="this.style.display='none'">
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">★4.3</div>
+          <div class="about-badge-text">Google</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">Born From<br><em>Passion</em></h2>
+        <br>
+        <p>Nestled in the heart of New Usmanpura, YumWich began as a dream — to bring Aurangabad a place where great food meets great company. From our signature grilled sandwiches to our beloved cold coffee, every item is made with care.</p>
+        <p>We believe food is more than fuel — it's a mood, a memory, a moment shared. Whether you're catching up with friends or taking a quick break, YumWich is your spot.</p>
+        <button class="text-link" onclick="showPage('about')">Read Our Full Story →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU HIGHLIGHT -->
+  <section class="menu-highlight">
+    <div class="menu-highlight-inner">
+      <div class="menu-row-head">
+        <div>
+          <div class="section-label">What We Serve</div>
+          <h2 class="section-title">Our <em>Bestsellers</em></h2>
+        </div>
+        <button class="text-link" onclick="showPage('menu')">Full Menu →</button>
+      </div>
+      <div class="menu-cards">
+        <div class="m-card">
+          <div class="m-card-img">🥪<span class="m-card-badge">Bestseller</span></div>
+          <div class="m-card-body">
+            <div class="m-card-cat">Sandwiches</div>
+            <div class="m-card-name">Chicken Tikka Sandwich</div>
+            <div class="m-card-desc">Tender chicken tikka, crunchy veggies & house sauce on toasted bread.</div>
+            <div class="m-card-price">₹150</div>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-card-img">🍟<span class="m-card-badge">Must Try</span></div>
+          <div class="m-card-body">
+            <div class="m-card-cat">Fries & Snacks</div>
+            <div class="m-card-name">Peri Open Fries</div>
+            <div class="m-card-desc">Crispy fries loaded with peri-peri seasoning, jalapeño dip & toppings.</div>
+            <div class="m-card-price">₹130</div>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-card-img">☕<span class="m-card-badge">Fan Fav</span></div>
+          <div class="m-card-body">
+            <div class="m-card-cat">Cold Beverages</div>
+            <div class="m-card-name">Cold Coffee</div>
+            <div class="m-card-desc">Rich, creamy cold coffee brewed fresh — the reason people keep coming back.</div>
+            <div class="m-card-price">₹111</div>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-card-img">🧀</div>
+          <div class="m-card-body">
+            <div class="m-card-cat">Veg Specials</div>
+            <div class="m-card-name">Crispy Paneer</div>
+            <div class="m-card-desc">Golden-fried paneer with bold spices — a vegetarian showstopper.</div>
+            <div class="m-card-price">₹221</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <h2>Ready to <em>Eat Something</em> Amazing?</h2>
+    <p>Visit us at Kohinoor Plaza, New Usmanpura — open every day, 11 AM to 11:30 PM.</p>
+    <div class="cta-row">
+      <button class="btn-gold" onclick="showPage('menu')">See Full Menu</button>
+      <button class="btn-dark" onclick="showPage('contact')">Get Directions</button>
+    </div>
+  </div>
+
+  <!-- GALLERY PREVIEW -->
+  <section class="gallery-preview">
+    <div class="gallery-preview-inner">
+      <div class="gal-row-head">
+        <div>
+          <div class="section-label">Atmosphere</div>
+          <h2 class="section-title">A Glimpse <em>Inside</em></h2>
+        </div>
+        <button class="text-link" onclick="showPage('gallery')">View Gallery →</button>
+      </div>
+      <div class="gal-grid">
+        <div class="gal-cell"><div class="gal-inner"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&q=80" alt="Cafe" onerror="this.style.display='none'"></div></div>
+        <div class="gal-cell"><div class="gal-inner"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" alt="Coffee" onerror="this.style.display='none'"></div></div>
+        <div class="gal-cell"><div class="gal-inner"><img src="https://images.unsplash.com/photo-1481833761820-0509d3217039?w=500&q=80" alt="Food" onerror="this.style.display='none'"></div></div>
+        <div class="gal-cell"><div class="gal-inner"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="Coffee" onerror="this.style.display='none'"></div></div>
+        <div class="gal-cell"><div class="gal-inner"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500&q=80" alt="Vibes" onerror="this.style.display='none'"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <span class="footer-brand" onclick="showPage('home')">Yum<span>Wich</span></span>
+        <p class="footer-tagline">Your favourite neighbourhood cafe for handcrafted sandwiches, bold flavours and great cold coffee.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('menu')">Menu</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('gallery')">Gallery</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <p>Shop No. 3, Kohinoor Plaza<br>Beside Bansod's Classes<br>Muthiyan Corner, New Usmanpura<br>Aurangabad, MH 431005</p>
+        <br><p>Mon–Sun: 11:00 AM – 11:30 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 YumWich New Usmanpura. All rights reserved.</span>
+      <span class="footer-rating">★★★★☆ 4.3 on Google</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: MENU -->
+<!-- ============================================================ -->
+<div id="page-menu" class="page">
+  <div class="menu-page">
+    <div class="menu-page-header">
+      <div class="menu-ph-eyebrow">Handcrafted with love</div>
+      <h1 class="menu-ph-title">Our <em>Menu</em></h1>
+      <p class="menu-ph-sub">Sandwiches · Fries · Salads · Cold Coffee · Shakes</p>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="scrollMenuTo('mc-sandwiches',this)">Sandwiches</button>
+        <button class="filter-tab" onclick="scrollMenuTo('mc-snacks',this)">Fries & Snacks</button>
+        <button class="filter-tab" onclick="scrollMenuTo('mc-salads',this)">Salads</button>
+        <button class="filter-tab" onclick="scrollMenuTo('mc-beverages',this)">Cold Drinks</button>
+        <button class="filter-tab" onclick="scrollMenuTo('mc-shakes',this)">Shakes</button>
+        <button class="filter-tab" onclick="scrollMenuTo('mc-specials',this)">Specials</button>
+      </div>
+    </div>
+
+    <div class="menu-body">
+      <div class="menu-note">
+        <span>ℹ️</span>
+        <span>Prices are approximate and may vary. Most items are customizable — ask our staff! Veg and non-veg variants available on select items.</span>
+      </div>
+
+      <!-- SANDWICHES -->
+      <div class="menu-cat" id="mc-sandwiches">
+        <div class="cat-head">
+          <div class="cat-icon">🥪</div>
+          <div><div class="cat-sub">Main Course</div><div class="cat-name">Sandwiches</div></div>
+          <div class="cat-line"></div>
+        </div>
+        <div class="items-grid">
+          <div class="item"><div><div class="item-badges"><span class="badge b-best">Bestseller</span><span class="badge b-nonveg">Non-Veg</span></div><div class="item-name">Chicken Tikka Sandwich</div><div class="item-desc">Marinated chicken tikka, crispy lettuce, onions & our signature sauce on toasted multigrain.</div></div><div class="item-price">₹150</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-best">Popular</span><span class="badge b-nonveg">Non-Veg</span></div><div class="item-name">Chicken Kebab Sandwich</div><div class="item-desc">Smoky chicken seekh kebab with mint chutney, onion rings and fresh herbs.</div></div><div class="item-price">₹160</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span><span class="badge b-best">Bestseller</span></div><div class="item-name">YM Grill Sandwich</div><div class="item-desc">Our signature grilled sandwich with a special blend of veggies, cheese and house seasoning. Customizable.</div></div><div class="item-price">₹150</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span><span class="badge b-best">Bestseller</span></div><div class="item-name">Veg Tikki Sandwich</div><div class="item-desc">Crispy potato-pea tikki with coleslaw, pickles and tangy sauce. Comfort food at its best.</div></div><div class="item-price">₹124</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Mix Veg Sandwich</div><div class="item-desc">Loaded with seasonal veggies, cheese and a generous spread of green chutney.</div></div><div class="item-price">₹156</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Cheesy Mushroom Sandwich</div><div class="item-desc">Sautéed mushrooms with melted cheese, herbs and garlic aioli on toasted bread.</div></div><div class="item-price">₹160</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Fries Sandwich</div><div class="item-desc">A playful combo — crispy fries tucked inside a soft bun with sauces and crunchy toppings.</div></div><div class="item-price">₹130</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Paneer Tikka Sandwich</div><div class="item-desc">Tandoor-spiced paneer cubes with onions, capsicum and mint mayo. Customizable.</div></div><div class="item-price">₹182</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Hara Bhara Kabab Sandwich</div><div class="item-desc">Green veggie kabab patty with coleslaw, cucumber and light mayo. A healthy pick.</div></div><div class="item-price">₹182</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-nonveg">Non-Veg</span></div><div class="item-name">Classic Fried Chicken Sandwich</div><div class="item-desc">Golden crispy fried chicken fillet, coleslaw, pickles and creamy sauce on a brioche bun.</div></div><div class="item-price">₹185</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Chocolate Sandwich</div><div class="item-desc">Toasted bread filled with Nutella, banana slices and a dusting of cocoa powder — a sweet treat.</div></div><div class="item-price">₹140</div></div>
+        </div>
+      </div>
+
+      <!-- FRIES & SNACKS -->
+      <div class="menu-cat" id="mc-snacks">
+        <div class="cat-head">
+          <div class="cat-icon">🍟</div>
+          <div><div class="cat-sub">Sides & Snacks</div><div class="cat-name">Fries & Bites</div></div>
+          <div class="cat-line"></div>
+        </div>
+        <div class="items-grid">
+          <div class="item"><div><div class="item-badges"><span class="badge b-best">Must Try</span><span class="badge b-veg">Veg</span></div><div class="item-name">Peri Open Fries</div><div class="item-desc">Crispy fries topped with peri-peri spice, jalapeño dip, cheese drizzle and spring onions.</div></div><div class="item-price">₹130</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Peri-Peri Fries</div><div class="item-desc">Classic crispy fries tossed with our signature peri-peri seasoning. Addictive.</div></div><div class="item-price">₹100</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Large Fries (For 3)</div><div class="item-desc">A shareable large portion of golden fries — perfect for groups. Choose your sauce.</div></div><div class="item-price">₹160</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span><span class="badge b-best">Bestseller</span></div><div class="item-name">Crispy Paneer</div><div class="item-desc">Batter-fried paneer cubes with a crunchy exterior and soft inside. Served with dip.</div></div><div class="item-price">₹221</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Chessy Corn</div><div class="item-desc">Sweet corn kernels tossed with melted cheese, herbs and a touch of chilli.</div></div><div class="item-price">₹120</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Beetroot Kebab</div><div class="item-desc">Earthy, vibrant beetroot kebabs with a spiced filling and crispy coating.</div></div><div class="item-price">₹150</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Jalapeño Dip + Fries</div><div class="item-desc">Crispy fries paired with our house-made jalapeño dip — zingy, creamy and irresistible.</div></div><div class="item-price">₹110</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Corn Palak Bites</div><div class="item-desc">Spinach and corn fritters with a golden crust, served with tamarind dipping sauce.</div></div><div class="item-price">₹135</div></div>
+        </div>
+      </div>
+
+      <!-- SALADS -->
+      <div class="menu-cat" id="mc-salads">
+        <div class="cat-head">
+          <div class="cat-icon">🥗</div>
+          <div><div class="cat-sub">Fresh & Healthy</div><div class="cat-name">Salads</div></div>
+          <div class="cat-line"></div>
+        </div>
+        <div class="items-grid">
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Coleslaw</div><div class="item-desc">House-made creamy coleslaw with shredded cabbage, carrots and a light tangy dressing.</div></div><div class="item-price">₹80</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-nonveg">Non-Veg</span></div><div class="item-name">Chicken Salad</div><div class="item-desc">Grilled chicken strips on fresh greens, cherry tomatoes and honey-mustard dressing.</div></div><div class="item-price">₹180</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Garden Fresh Salad</div><div class="item-desc">Seasonal vegetables with olive oil, lemon and a sprinkle of herbs. Light and refreshing.</div></div><div class="item-price">₹120</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Paneer & Veggie Salad</div><div class="item-desc">Cubed paneer with bell peppers, cucumber, olives and a zesty Italian dressing.</div></div><div class="item-price">₹160</div></div>
+        </div>
+      </div>
+
+      <!-- COLD DRINKS -->
+      <div class="menu-cat" id="mc-beverages">
+        <div class="cat-head">
+          <div class="cat-icon">☕</div>
+          <div><div class="cat-sub">Cool & Refreshing</div><div class="cat-name">Cold Coffee & Drinks</div></div>
+          <div class="cat-line"></div>
+        </div>
+        <div class="items-grid">
+          <div class="item"><div><div class="item-badges"><span class="badge b-best">Fan Favourite</span><span class="badge b-veg">Veg</span></div><div class="item-name">Cold Coffee</div><div class="item-desc">Rich, chilled coffee blended to perfection. The classic that keeps regulars coming back.</div></div><div class="item-price">₹111</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-best">Bestseller</span><span class="badge b-veg">Veg</span></div><div class="item-name">Cold Coffee with Ice Cream</div><div class="item-desc">Our signature cold coffee topped with a scoop of vanilla ice cream. Pure indulgence.</div></div><div class="item-price">₹140</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Cold Coffee Pitcher</div><div class="item-desc">A large serving pitcher of cold coffee — perfect for groups and special gatherings.</div></div><div class="item-price">₹350</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Iced Americano</div><div class="item-desc">Double espresso over ice with chilled water. Clean, bold and refreshing.</div></div><div class="item-price">₹120</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Caramel Latte (Iced)</div><div class="item-desc">Smooth espresso with sweet caramel syrup and cold frothy milk over ice.</div></div><div class="item-price">₹150</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Lemonade</div><div class="item-desc">Fresh-squeezed lemonade with a hint of mint. Crisp and perfectly balanced.</div></div><div class="item-price">₹80</div></div>
+        </div>
+      </div>
+
+      <!-- SHAKES -->
+      <div class="menu-cat" id="mc-shakes">
+        <div class="cat-head">
+          <div class="cat-icon">🥤</div>
+          <div><div class="cat-sub">Thick & Creamy</div><div class="cat-name">Milkshakes</div></div>
+          <div class="cat-line"></div>
+        </div>
+        <div class="items-grid">
+          <div class="item"><div><div class="item-badges"><span class="badge b-best">Recommended</span><span class="badge b-veg">Veg</span></div><div class="item-name">Chocolate Shake</div><div class="item-desc">Thick, creamy chocolate milkshake made with real chocolate. A crowd-pleaser.</div></div><div class="item-price">₹169</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-best">Best in Town</span><span class="badge b-veg">Veg</span></div><div class="item-name">Hot Chocolate</div><div class="item-desc">Rich, velvety hot chocolate that Aurangabad can't stop talking about.</div></div><div class="item-price">₹160</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Strawberry Shake</div><div class="item-desc">Blended fresh strawberries with chilled milk and a creamy finish.</div></div><div class="item-price">₹160</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Mango Shake</div><div class="item-desc">Alphonso mango pulp blended thick with chilled milk. Tropical perfection.</div></div><div class="item-price">₹160</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span></div><div class="item-name">Vanilla Shake</div><div class="item-desc">Classic creamy vanilla milkshake — simple, smooth and satisfying.</div></div><div class="item-price">₹150</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span><span class="badge b-new">New</span></div><div class="item-name">Oreo Shake</div><div class="item-desc">Crushed Oreos blended with vanilla ice cream and milk. Indulgently thick.</div></div><div class="item-price">₹180</div></div>
+        </div>
+      </div>
+
+      <!-- SPECIALS -->
+      <div class="menu-cat" id="mc-specials">
+        <div class="cat-head">
+          <div class="cat-icon">⭐</div>
+          <div><div class="cat-sub">House Signatures</div><div class="cat-name">Chef's Specials</div></div>
+          <div class="cat-line"></div>
+        </div>
+        <div class="items-grid">
+          <div class="item"><div><div class="item-badges"><span class="badge b-best">House Special</span><span class="badge b-nonveg">Non-Veg</span></div><div class="item-name">Chicken Tikka Plate</div><div class="item-desc">Juicy chicken tikka pieces served with salad, mint chutney and warm bread.</div></div><div class="item-price">₹220</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-best">House Special</span><span class="badge b-veg">Veg</span></div><div class="item-name">YumWich Platter</div><div class="item-desc">A curated combo of our bestsellers — mini sandwich, fries, coleslaw and a cold coffee.</div></div><div class="item-price">₹299</div></div>
+          <div class="item"><div><div class="item-badges"><span class="badge b-veg">Veg</span><span class="badge b-new">New</span></div><div class="item-name">Loaded Nachos</div><div class="item-desc">Crunchy corn nachos piled with cheese sauce, jalapeños, salsa and sour cream.</div></div><div class="item-price">₹199</div></div>
+        </div>
+      </div>
+
+    </div><!-- /menu-body -->
+
+    <footer>
+      <div class="footer-grid">
+        <div><span class="footer-brand" onclick="showPage('home')">Yum<span>Wich</span></span><p class="footer-tagline">Your favourite neighbourhood cafe for handcrafted sandwiches, bold flavours and great cold coffee.</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('menu')">Menu</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('gallery')">Gallery</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Visit Us</h4><p>Shop No. 3, Kohinoor Plaza<br>New Usmanpura, Aurangabad<br>MH 431005</p><br><p>Mon–Sun: 11:00 AM – 11:30 PM</p></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 YumWich New Usmanpura.</span><span class="footer-rating">★★★★☆ 4.3 on Google</span></div>
+    </footer>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: ABOUT -->
+<!-- ============================================================ -->
+<div id="page-about" class="page">
+  <div class="about-page">
+    <div class="about-ph">
+      <div class="about-ph-inner">
+        <div class="about-ph-eyebrow">Our Story</div>
+        <h1 class="about-ph-title">Crafted with<br><em>Love &</em><br>Bold Flavours</h1>
+        <p class="about-ph-sub">From a small shop in Kohinoor Plaza to becoming Aurangabad's most-loved sandwich cafe — this is the YumWich story.</p>
+      </div>
+    </div>
+
+    <!-- STORY -->
+    <div class="story-section">
+      <div style="position:relative;">
+        <div class="story-img">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80" alt="YumWich" onerror="this.style.display='none'">
+        </div>
+        <div class="story-accent"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" alt="" onerror="this.style.display='none'"></div>
+        <div class="story-badge"><div class="story-badge-num">★4.3</div><div class="story-badge-txt">Google</div></div>
+      </div>
+      <div class="story-text">
+        <div class="section-label">How It Began</div>
+        <h2 class="section-title">A Dream, A Shop,<br>A <em>Community</em></h2>
+        <br>
+        <p>YumWich was born from a simple belief: Aurangabad deserved a cafe that felt both familiar and exciting. Tucked in Shop No. 3 of Kohinoor Plaza in New Usmanpura, we opened our doors with a tight menu, big dreams and a whole lot of passion for great food.</p>
+        <p>What started as a small corner spot quickly became a gathering place — for students, working professionals, families, and anyone who just needed a really good sandwich and a cold coffee to turn their day around.</p>
+        <div class="story-quote">"Good food doesn't need to be complicated. It just needs to be made with care."</div>
+        <p>Today, with over 470 glowing reviews and a loyal community that spans the city, YumWich has grown — but our soul remains the same. Every item is still made fresh, every guest is still treated like a regular, and every visit still feels like coming home.</p>
+      </div>
+    </div>
+
+    <!-- VALUES -->
+    <section class="values-section">
+      <div class="values-inner">
+        <div class="values-hd">
+          <div class="section-label">What Drives Us</div>
+          <h2 class="section-title">Our <em>Values</em></h2>
+        </div>
+        <div class="values-grid">
+          <div class="val-card"><div class="val-icon">🌿</div><div class="val-title">Fresh Ingredients</div><div class="val-desc">We source fresh produce daily. Our sauces are house-made and our fillings are never pre-packaged. Freshness is non-negotiable.</div></div>
+          <div class="val-card"><div class="val-icon">❤️</div><div class="val-title">Made with Soul</div><div class="val-desc">Food cooked with intention tastes different — and our regulars notice. Every sandwich, shake and salad is made with genuine care.</div></div>
+          <div class="val-card"><div class="val-icon">👥</div><div class="val-title">Community First</div><div class="val-desc">We're not just a restaurant — we're a neighbourhood meeting point. We've watched friendships form and celebrations happen over our food.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section style="padding:6rem 5vw;">
+      <div style="max-width:1200px;margin:0 auto;">
+        <div class="section-label">Why YumWich?</div>
+        <h2 class="section-title">Reasons to <em>Come Back</em></h2>
+        <div class="why-grid">
+          <ul class="why-list">
+            <li class="why-item"><div class="why-num">01</div><div><div class="why-t">Pocket-Friendly Pricing</div><div class="why-d">A full satisfying meal for under ₹200. Great food shouldn't break the bank — ever.</div></div></li>
+            <li class="why-item"><div class="why-num">02</div><div><div class="why-t">Vibrant, Cozy Atmosphere</div><div class="why-d">Soothing music, bright interiors — perfect for study dates, friend meetups or solo chill sessions.</div></div></li>
+            <li class="why-item"><div class="why-num">03</div><div><div class="why-t">Wide Menu for Every Mood</div><div class="why-d">From chicken tikka sandwiches to cold coffee and chocolate shakes — there's always something calling your name.</div></div></li>
+            <li class="why-item"><div class="why-num">04</div><div><div class="why-t">Fast, Friendly Service</div><div class="why-d">We respect your time. Our team is quick, our orders are accurate, and our smiles are genuine.</div></div></li>
+            <li class="why-item"><div class="why-num">05</div><div><div class="why-t">Open Every Single Day</div><div class="why-d">Monday to Sunday, 11 AM to 11:30 PM. Whenever the craving hits, we're here.</div></div></li>
+          </ul>
+          <div class="why-visual">
+            <img src="https://images.unsplash.com/photo-1481833761820-0509d3217039?w=600&q=80" alt="Food" onerror="this.style.display='none';this.parentElement.classList.add('why-visual-fb');">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews-section">
+      <div class="reviews-inner">
+        <div class="reviews-hd">
+          <div class="section-label" style="color:var(--gold);">What People Say</div>
+          <h2 class="section-title">Loved by <em style="color:var(--gold);">Aurangabad</em></h2>
+        </div>
+        <div class="reviews-grid">
+          <div class="rev-card"><div class="rev-stars">★★★★★</div><div class="rev-text">"They serve a wide variety of delicious sandwiches, which are both appetising and fulfilling. I come here often when I'm in town."</div><div class="rev-author">Malhar B. — Google Review</div></div>
+          <div class="rev-card"><div class="rev-stars">★★★★★</div><div class="rev-text">"Tasty food! Any item from the menu is delicious and pocket friendly. The place is finally expanding — well deserved!"</div><div class="rev-author">Soham B. — Google Review</div></div>
+          <div class="rev-card"><div class="rev-stars">★★★★★</div><div class="rev-text">"Try any salad, sandwich, french fries with different flavours, or coffee — you won't be disappointed. Great place."</div><div class="rev-author">Rohit K. — Google Review</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div style="padding:5rem 5vw;text-align:center;background:var(--light);">
+      <div class="section-label">Come Visit</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:400;color:var(--espresso);margin-bottom:0.8rem;">Your Table is <em style="font-style:italic;color:var(--brown);">Waiting</em></h2>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1.8rem;">Shop No. 3, Kohinoor Plaza, New Usmanpura · Open daily 11 AM – 11:30 PM</p>
+      <button class="btn-gold" onclick="showPage('menu')" style="margin-right:0.8rem;">View Our Menu</button>
+      <button class="btn-outline" onclick="showPage('contact')">Get Directions</button>
+    </div>
+
+    <footer>
+      <div class="footer-grid">
+        <div><span class="footer-brand" onclick="showPage('home')">Yum<span>Wich</span></span><p class="footer-tagline">Your favourite neighbourhood cafe for handcrafted sandwiches, bold flavours and great cold coffee.</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('menu')">Menu</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('gallery')">Gallery</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Visit Us</h4><p>Shop No. 3, Kohinoor Plaza<br>New Usmanpura, Aurangabad<br>MH 431005</p><br><p>Mon–Sun: 11:00 AM – 11:30 PM</p></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 YumWich New Usmanpura.</span><span class="footer-rating">★★★★☆ 4.3 on Google</span></div>
+    </footer>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: GALLERY -->
+<!-- ============================================================ -->
+<div id="page-gallery" class="page">
+  <div class="gallery-page">
+    <div class="gallery-ph">
+      <div class="gallery-ph-eyebrow">Visual Stories</div>
+      <h1 class="gallery-ph-title">The <em>Gallery</em></h1>
+      <p class="gallery-ph-sub">Moments, meals & the YumWich atmosphere — captured.</p>
+    </div>
+    <div class="gfilt-bar">
+      <button class="gfilt-btn active" onclick="setGFilter(this)">All</button>
+      <button class="gfilt-btn" onclick="setGFilter(this)">Food</button>
+      <button class="gfilt-btn" onclick="setGFilter(this)">Beverages</button>
+      <button class="gfilt-btn" onclick="setGFilter(this)">Atmosphere</button>
+    </div>
+    <div class="gallery-wrap">
+      <!-- Featured -->
+      <div class="gallery-feat">
+        <div class="gf-cell"><div class="gf-inner"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="Cafe Interior" onclick="openLb(this.src,this.alt)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="gf-fb" style="display:none;" onclick="openLb('','Cafe Interior')">☕</div></div></div>
+        <div class="gf-cell"><div class="gf-inner"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" alt="Cold Coffee" onclick="openLb(this.src,this.alt)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="gf-fb" style="display:none;">🥤</div></div></div>
+        <div class="gf-cell"><div class="gf-inner"><img src="https://images.unsplash.com/photo-1481833761820-0509d3217039?w=500&q=80" alt="Sandwich" onclick="openLb(this.src,this.alt)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="gf-fb" style="display:none;">🥪</div></div></div>
+        <div class="gf-cell"><div class="gf-inner"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="Coffee" onclick="openLb(this.src,this.alt)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="gf-fb" style="display:none;">☕</div></div></div>
+        <div class="gf-cell"><div class="gf-inner"><img src="https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?w=500&q=80" alt="Food" onclick="openLb(this.src,this.alt)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="gf-fb" style="display:none;">🍟</div></div></div>
+      </div>
+      <!-- Masonry -->
+      <div class="gallery-masonry">
+        <div class="gm-item"><div class="gm-inner"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=500&q=80" alt="Sandwich Platter" onclick="openLb(this.src,this.alt)"><div class="gm-overlay"><div class="gm-cap"><span>Food</span>Chicken Tikka Sandwich</div></div></div></div>
+        <div class="gm-item"><div class="gm-inner"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&q=80" alt="Cold Brew" onclick="openLb(this.src,this.alt)"><div class="gm-overlay"><div class="gm-cap"><span>Beverages</span>Signature Cold Coffee</div></div></div></div>
+        <div class="gm-item"><div class="gm-inner"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80" alt="Garden Salad" onclick="openLb(this.src,this.alt)"><div class="gm-overlay"><div class="gm-cap"><span>Food</span>Fresh Garden Salad</div></div></div></div>
+        <div class="gm-item"><div class="gm-inner"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" alt="Classic Sandwich" onclick="openLb(this.src,this.alt)"><div class="gm-overlay"><div class="gm-cap"><span>Food</span>Classic Sandwich</div></div></div></div>
+        <div class="gm-item"><div class="gm-inner"><img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=500&q=80" alt="Peri Fries" onclick="openLb(this.src,this.alt)"><div class="gm-overlay"><div class="gm-cap"><span>Food</span>Peri-Peri Open Fries</div></div></div></div>
+        <div class="gm-item"><div class="gm-inner"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=500&q=80" alt="Chocolate Shake" onclick="openLb(this.src,this.alt)"><div class="gm-overlay"><div class="gm-cap"><span>Beverages</span>Chocolate Milkshake</div></div></div></div>
+        <div class="gm-item"><div class="gm-inner"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500&q=80" alt="Cafe Vibes" onclick="openLb(this.src,this.alt)"><div class="gm-overlay"><div class="gm-cap"><span>Atmosphere</span>Good Vibes Only</div></div></div></div>
+        <div class="gm-item"><div class="gm-inner"><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=500&q=80" alt="Hot Chocolate" onclick="openLb(this.src,this.alt)"><div class="gm-overlay"><div class="gm-cap"><span>Beverages</span>Best Hot Chocolate</div></div></div></div>
+        <div class="gm-item"><div class="gm-inner"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=500&q=80" alt="Cafe Table" onclick="openLb(this.src,this.alt)"><div class="gm-overlay"><div class="gm-cap"><span>Atmosphere</span>Our Cozy Corner</div></div></div></div>
+      </div>
+    </div><!-- /gallery-wrap -->
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lb-close" onclick="closeLb()">✕</button>
+      <img src="" alt="" class="lb-img" id="lbImg">
+    </div>
+
+    <footer style="background:var(--ink);">
+      <div class="footer-grid">
+        <div><span class="footer-brand" onclick="showPage('home')">Yum<span>Wich</span></span><p class="footer-tagline">Your favourite neighbourhood cafe for handcrafted sandwiches, bold flavours and great cold coffee.</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('menu')">Menu</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('gallery')">Gallery</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Visit Us</h4><p>Shop No. 3, Kohinoor Plaza<br>New Usmanpura, Aurangabad<br>MH 431005</p><br><p>Mon–Sun: 11:00 AM – 11:30 PM</p></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 YumWich New Usmanpura.</span><span class="footer-rating">★★★★☆ 4.3 on Google</span></div>
+    </footer>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: CONTACT -->
+<!-- ============================================================ -->
+<div id="page-contact" class="page">
+  <div class="contact-page">
+    <div class="contact-ph">
+      <div class="contact-ph-eyebrow">Come Find Us</div>
+      <h1 class="contact-ph-title">Visit <em>YumWich</em></h1>
+      <p class="contact-ph-sub">We're easy to find — right in the heart of New Usmanpura, Aurangabad.</p>
+    </div>
+
+    <div class="contact-body">
+      <!-- LEFT: INFO -->
+      <div>
+        <div class="section-label">Location & Hours</div>
+        <h2 class="section-title" style="margin-bottom:2rem;">Find Us &<br><em>Stop By</em></h2>
+
+        <div class="info-card">
+          <div class="info-icon">📍</div>
+          <div><div class="info-lbl">Address</div><div class="info-val">Shop No. 3, Kohinoor Plaza<br>Beside Bansod's Classes, Muthiyan Corner<br>Mitra Mandal Colony, New Usmanpura<br>Chhatrapati Sambhajinagar, MH 431005</div></div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🏙️</div>
+          <div><div class="info-lbl">Nearby Landmark</div><div class="info-val">Beside Bansod's Classes, Muthiyan Corner<br>~1.1 km from Aurangabad Railway Station</div></div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">⭐</div>
+          <div><div class="info-lbl">Google Rating</div><div class="info-val">4.3 / 5.0 &nbsp;·&nbsp; 470+ Reviews<br><span style="color:var(--gold);">★★★★☆</span> — "Great food, great vibes"</div></div>
+        </div>
+
+        <div class="hours-card">
+          <div class="hours-lbl">Opening Hours</div>
+          <div class="h-row"><span class="h-day">Monday – Friday</span><span class="h-time">11:00 AM – 11:30 PM</span></div>
+          <div class="h-row"><span class="h-day">Saturday</span><span class="h-time">11:00 AM – 11:30 PM</span></div>
+          <div class="h-row"><span class="h-day">Sunday</span><span class="h-time">11:00 AM – 11:30 PM &nbsp;<span class="open-pill">Open</span></span></div>
+        </div>
+
+        <a href="https://maps.app.goo.gl/LurCU9pkf58zZZqH9" target="_blank" class="btn-dir">🗺️ &nbsp; Get Directions on Google Maps</a>
+        <a href="https://maps.app.goo.gl/LurCU9pkf58zZZqH9" target="_blank" class="btn-sh">📤 &nbsp; Share Location</a>
+      </div>
+
+      <!-- RIGHT: MAP -->
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3752.2!2d75.3433!3d19.8762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bdb99d4bb26ebe5%3A0xdb4ac14af13e2cdb!2sYumWich%20New%20Usmanpura!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="YumWich on Google Maps">
+        </iframe>
+        <div class="map-bar">
+          <div class="map-addr"><strong>YumWich</strong> · Shop No. 3, Kohinoor Plaza, New Usmanpura</div>
+          <a href="https://maps.app.goo.gl/LurCU9pkf58zZZqH9" target="_blank" class="map-lnk">Open in Maps →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- LANDMARKS -->
+    <div class="landmarks">
+      <div class="landmarks-inner">
+        <div class="section-label">Getting Here</div>
+        <h2 class="section-title">Nearby <em>Landmarks</em></h2>
+        <div class="lm-grid">
+          <div class="lm-card"><div class="lm-icon">🏫</div><div class="lm-name">Bansod's Classes</div><div class="lm-dist">Right beside us · Ground Floor</div></div>
+          <div class="lm-card"><div class="lm-icon">🚉</div><div class="lm-name">Aurangabad Railway Station</div><div class="lm-dist">~1.1 km away</div></div>
+          <div class="lm-card"><div class="lm-icon">🏢</div><div class="lm-name">Kohinoor Plaza</div><div class="lm-dist">Our building · Muthiyan Corner</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT CTA -->
+    <div class="contact-cta">
+      <h2>Hungry? We're <em>Open Now</em></h2>
+      <p>Walk in, dine in, or take away — every day, 11 AM to 11:30 PM.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-gold" onclick="showPage('menu')">Browse Our Menu</button>
+        <a href="https://maps.app.goo.gl/LurCU9pkf58zZZqH9" target="_blank" class="btn-dark">Open in Google Maps</a>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-grid">
+        <div><span class="footer-brand" onclick="showPage('home')">Yum<span>Wich</span></span><p class="footer-tagline">Your favourite neighbourhood cafe for handcrafted sandwiches, bold flavours and great cold coffee.</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('menu')">Menu</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('gallery')">Gallery</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Visit Us</h4><p>Shop No. 3, Kohinoor Plaza<br>New Usmanpura, Aurangabad<br>MH 431005</p><br><p>Mon–Sun: 11:00 AM – 11:30 PM</p></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 YumWich New Usmanpura.</span><span class="footer-rating">★★★★☆ 4.3 on Google</span></div>
+    </footer>
+  </div>
+</div>
+
+<!-- ======= JAVASCRIPT ======= -->
+<script>
+  // PAGE NAVIGATION
+  const pages = ['home','menu','about','gallery','contact'];
+
+  function showPage(id) {
+    pages.forEach(p => {
+      document.getElementById('page-'+p).classList.remove('active');
+      const nav = document.getElementById('nav-'+p);
+      if(nav) nav.classList.remove('active');
+    });
+    document.getElementById('page-'+id).classList.add('active');
+    const navEl = document.getElementById('nav-'+id);
+    if(navEl) navEl.classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+    closeMobile();
+  }
+
+  // MOBILE MENU
+  function toggleMobile() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // MENU FILTER TABS
+  function scrollMenuTo(id, btn) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const el = document.getElementById(id);
+    if(el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 135;
+      window.scrollTo({top, behavior:'smooth'});
+    }
+  }
+
+  // GALLERY FILTER
+  function setGFilter(btn) {
+    document.querySelectorAll('.gfilt-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // LIGHTBOX
+  function openLb(src, alt) {
+    if(!src) return;
+    document.getElementById('lbImg').src = src;
+    document.getElementById('lbImg').alt = alt;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLb() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if(e.target === this) closeLb();
+  });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>
